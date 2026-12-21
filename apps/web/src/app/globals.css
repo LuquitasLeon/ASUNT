@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-texto), system-ui, sans-serif;
+  --color-tinta: #06283d;
+  --color-azul: #004374;
+  --color-celeste: #008db8;
+  --color-enlace: #00597a;
+  --color-sol: #ffb21a;
+  --color-petroleo: #006a86;
+  --color-verde: #1f6b4f;
+  --color-borravino: #7d2b4c;
+  --color-terracota: #a94620;
+  --color-gris: #405a67;
+  --color-niebla: #eaf3f7;
+  --color-linea: #cbd7de;
+  --color-abierto: #14693f;
+  --color-alerta: #b3261e;
+  --ease-suave: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --breakpoint-xs: 30rem;
+}
+
+@layer base {
+  html { font-size: 112.5%; scroll-padding-top: 6.5rem; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); color: var(--color-tinta); background: #fff; line-height: 1.5; overflow-x: clip; }
+  h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; font-weight: 400; text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  button, summary, [role='button'], label { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-celeste); outline-offset: 3px; border-radius: 2px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: #fff; }
+  ::selection { background: var(--color-azul); color: #fff; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  dialog { margin: 0; max-width: none; max-height: none; border: 0; padding: 0; color: inherit; }
+  dialog::backdrop { background: rgb(6 40 61 / 0.55); }
+}
+
+/* Cada sección tiene un color profundo (--c, con texto blanco encima) y uno suave (--t, para fondos). */
+@layer components {
+  .sec, .sec-contacto { --c: var(--color-azul); --t: #e6eff6; }
+  .sec-prestaciones { --c: var(--color-petroleo); --t: #e2f1f5; }
+  .sec-prestadores { --c: var(--color-verde); --t: #e6f2ec; }
+  .sec-institucional { --c: var(--color-borravino); --t: #f6e9ee; }
+  .sec-noticias { --c: var(--color-terracota); --t: #fbeee6; }
+
+  .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 3rem); }
+  .section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+
+  /* Títulos en serifa de peso normal, como la palabra ASUNT del logo. */
+  .title-xl, .title-lg, .title-md, .title-sm { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+  .title-xl { font-size: clamp(2.5rem, 6.4vw, 5.4rem); letter-spacing: -0.022em; line-height: 1.03; }
+  .title-lg { font-size: clamp(2rem, 4.2vw, 3.3rem); letter-spacing: -0.018em; line-height: 1.08; }
+  .title-md { font-size: clamp(1.45rem, 2.4vw, 1.95rem); letter-spacing: -0.01em; line-height: 1.18; }
+  .title-sm { font-size: 1.25rem; line-height: 1.28; }
+  .lead { font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.45; color: var(--color-gris); }
+
+  /* Enlace de texto: el subrayado se dibuja de izquierda a derecha. */
+  .link-draw { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.45s var(--ease-suave); padding-bottom: 0.1em; }
+  .link-draw:hover, .link-draw:focus-visible, .group:hover .link-draw, .group:focus-visible .link-draw { background-size: 100% 1px; }
+
+  .rich { max-width: 42rem; }
+  .rich > * + * { margin-top: 1.1rem; }
+  .rich h2, .rich h3, .rich h4 { font-size: 1.5rem; margin-top: 2.2rem; }
+  .rich ul { list-style: disc; padding-left: 1.3rem; }
+  .rich ol { list-style: decimal; padding-left: 1.3rem; }
+  .rich li + li { margin-top: 0.4rem; }
+  .rich a { color: var(--color-enlace); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .rich a:hover { text-decoration-thickness: 2px; }
+  .rich img { height: auto; max-width: 100%; border-radius: 2px; }
+  .rich iframe { width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; height: auto; }
+  .rich blockquote { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.35; padding-block: 1.3rem; border-block: 1px solid var(--color-tinta); }
+  .rich table { display: block; overflow-x: auto; border-collapse: collapse; }
+  .rich td, .rich th { border-block: 1px solid var(--color-linea); padding: 0.6rem 1.2rem 0.6rem 0; text-align: left; vertical-align: top; }
+}
+
+/* El primer apartado queda pegado al filete del encabezado: no repite el suyo. */
+.blocks > section:first-child > .rule:first-child { display: none; }
+.blocks > section:first-child > .news-front:first-child { border-top: 0; padding-top: 0; }
+
+/* Cada palabra sube desde detrás de su línea base. El relleno evita cortar tildes y colas. */
+.title-word { display: inline-block; overflow: clip; overflow-clip-margin: 0; padding-block: 0.16em; margin-block: -0.16em; }
+.title-word > span { display: inline-block; animation: word-rise 0.95s var(--ease-suave) both; animation-delay: calc(var(--i) * 0.055s); }
+@keyframes word-rise { from { transform: translateY(125%); } }
+
+.fade-in { animation: fade-in 0.8s ease-out 0.35s both; }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* Accesos del inicio: entran en cadena y un brillo suave los recorre al pasar el mouse. */
+.tile-in { animation: tile-in 0.7s var(--ease-suave) both; animation-delay: calc(0.1s + var(--i) * 0.05s); }
+@keyframes tile-in { from { transform: translateY(1.6rem); opacity: 0; } }
+.tile-shine { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.2) 50%, transparent 80%); transform: translateX(-100%); }
+.group:hover > .tile-shine, .group:focus-visible > .tile-shine { transform: translateX(100%); transition: transform 0.9s var(--ease-suave); }
+
+.route-veil { animation: veil 0.5s ease-out both; }
+@keyframes veil { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+.route-rule { transform-origin: left; animation: route-rule 0.75s var(--ease-suave) both; }
+@keyframes route-rule { 0% { transform: scaleX(0); } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+
+/* Sin movimiento: todo queda visible y quieto en su lugar final. */
+html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='off'] *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (scripting: none) and (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  header, footer, .no-print { display: none !important; }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "asunt",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "npm@11.16.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "npm run build -w @asunt/contracts && npm run setup -w @asunt/api",
+    "dev": "npm run build -w @asunt/contracts && turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "e2e": "npm run e2e -w @asunt/web"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "turbo": "^2.11.17",
+    "typescript": "~6.0.2"
+  }
+}
