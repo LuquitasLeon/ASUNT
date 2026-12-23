@@ -1,5 +1,5 @@
 import { PLACE_KIND_OPTIONS } from './blocks.js';
-import { ChannelType, PublishStatus, Role, Section, Tone } from './enums.js';
+import { ChannelType, PublishStatus, Role, Section, SlideColor, SlideKind, Tone } from './enums.js';
 import type { FieldDef } from './fields.js';
 
 /** Describe un recurso del panel: con esto se arman el listado y el formulario, y se valida en la API. */
@@ -37,6 +37,22 @@ export const RESOURCES: ResourceDef[] = [
       { name: 'excerpt', label: 'Resumen', type: 'textarea', max: 600 },
       { name: 'html', label: 'Contenido', type: 'html' },
       ...publishing,
+    ],
+  },
+  {
+    name: 'slides', label: 'Portada', singular: 'diapositiva', description: 'Las diapositivas que pasan al principio del inicio.', publishable: true,
+    columns: [{ name: 'title', label: 'Título' }, { name: 'kind', label: 'Tipo' }, { name: 'status', label: 'Estado' }],
+    fields: [
+      heading, slug,
+      { name: 'kind', label: 'Tipo', type: 'select', required: true, options: [option(SlideKind.Photo, 'Foto'), option(SlideKind.App, 'Teléfono con la app'), option(SlideKind.Live, 'Horarios de hoy en vivo'), option(SlideKind.News, 'Última noticia'), option(SlideKind.Benefits, 'Folletos de beneficios')], help: '"Última noticia" toma sola el título, el resumen y la foto de la noticia más reciente.' },
+      { name: 'color', label: 'Color de fondo', type: 'select', required: true, options: [option(SlideColor.Azul, 'Azul'), option(SlideColor.Petroleo, 'Verde azulado'), option(SlideColor.Verde, 'Verde'), option(SlideColor.Borravino, 'Borravino'), option(SlideColor.Terracota, 'Terracota')] },
+      { name: 'text', label: 'Bajada', type: 'textarea', max: 220 },
+      text('ctaLabel', 'Texto del botón'),
+      { name: 'ctaHref', label: 'Enlace del botón', type: 'url', required: true },
+      { name: 'imageUrl', label: 'Foto', type: 'image', help: 'Horizontal, de al menos 1400 px de ancho.' },
+      text('imageAlt', 'Descripción de la foto', { required: false, help: 'Qué se ve, para quien no puede ver la imagen.' }),
+      { name: 'highlights', label: 'Datos destacados', type: 'lines', help: 'Uno por renglón, cortos. Aparecen en las tarjetas que flotan sobre la foto.' },
+      order, ...publishing,
     ],
   },
   {

@@ -24,6 +24,15 @@ const WEEKDAYS: Record<string, IsoDay> = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 
  * Objeto de valor inmutable con el horario semanal de un lugar o profesional.
  * Siempre evalúa en la hora de Tucumán, sin importar dónde esté el visitante.
  */
+/** Abierto, por cerrar (falta una hora o menos) o cerrado. */
+export interface OpeningStatus {
+  open: boolean;
+  state: 'open' | 'soon' | 'closed';
+  label: string;
+}
+const SOON = 60;
+const minutesOf = (time: string) => { const [h = 0, m = 0] = time.split(':').map(Number); return h * 60 + m; };
+
 export class OpeningHours {
   static readonly TIME_ZONE = 'America/Argentina/Tucuman';
 
@@ -69,18 +78,21 @@ export class OpeningHours {
   }
 
   /** Texto corto para la persona: "Abierto hasta las 14:30", "Abre el lunes a las 08:00". */
-  statusAt(date: Date): { open: boolean; label: string } {
+  statusAt(date: Date): OpeningStatus {
     const { day, time } = OpeningHours.localParts(date);
     const current = this.rangesOn(day).find((range) => time >= range.from && time < range.to);
-    if (current) return { open: true, label: `Abierto hasta las ${current.to}` };
+    if (current) {
+      const left = minutesOf(current.to) - minutesOf(time);
+      return left <= SOON ? { open: true, state: 'soon', label: `Cierra pronto, a las ${current.to}` } : { open: true, state: 'open', label: `Abierto hasta las ${current.to}` };
+    }
     for (let offset = 0; offset <= 7; offset++) {
       const next = (((day - 1 + offset) % 7) + 1) as IsoDay;
       const range = this.rangesOn(next).find((r) => offset > 0 || r.from > time);
       if (!range) continue;
       const when = offset === 0 ? 'hoy' : offset === 1 ? 'mañana' : `el ${DAY_NAMES[next].toLowerCase()}`;
-      return { open: false, label: `Abre ${when} a las ${range.from}` };
+      return { open: false, state: 'closed', label: `Abre ${when} a las ${range.from}` };
     }
-    return { open: false, label: 'Consultá el horario' };
+    return { open: false, state: 'closed', label: 'Consultá el horario' };
   }
 
   /** Agrupa días consecutivos iguales: "Lunes a viernes de 08:00 a 14:30". */

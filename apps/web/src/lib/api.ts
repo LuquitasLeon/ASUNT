@@ -1,5 +1,5 @@
 import 'server-only';
-import type { AuthorityModel, ChannelModel, DocumentModel, NavNode, NewsModel, NewsSummary, PageView, Paginated, PlaceModel, PlanModel, SiteSettings } from '@asunt/contracts';
+import type { AuthorityModel, ChannelModel, DocumentModel, NavNode, NewsModel, NewsSummary, PageView, Paginated, PlaceModel, PlanModel, SiteSettings, SlideModel } from '@asunt/contracts';
 
 /** Lectura de la API desde el servidor. Se cachea y se renueva cuando alguien publica desde el panel. */
 class SiteApi {
@@ -8,6 +8,7 @@ class SiteApi {
   navigation = () => this.get<NavNode[]>('/navigation');
   places = () => this.get<PlaceModel[]>('/places');
   plans = () => this.get<PlanModel[]>('/plans');
+  slides = () => this.get<SlideModel[]>('/slides');
   authorities = () => this.get<AuthorityModel[]>('/authorities');
   documents = () => this.get<DocumentModel[]>('/documents');
   channels = () => this.get<ChannelModel[]>('/channels');

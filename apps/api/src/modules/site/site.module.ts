@@ -3,7 +3,7 @@ import { Controller, Get, Injectable, Module, NotFoundException, Param, Query, U
 import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import { DataSource } from 'typeorm';
 import { foldSql, foldText } from '../../core/base.repository.js';
-import { AuthoritiesService, ChannelsService, DirectoryModule, DocumentsService, PlansService, RedirectsService, SettingsService } from '../directory/directory.module.js';
+import { AuthoritiesService, ChannelsService, DirectoryModule, DocumentsService, PlansService, RedirectsService, SettingsService, SlidesService } from '../directory/directory.module.js';
 import { NewsModule, NewsService } from '../news/news.module.js';
 import { PagesModule } from '../pages/pages.module.js';
 import { PagesService } from '../pages/pages.service.js';
@@ -53,6 +53,7 @@ class SiteController {
     private readonly news: NewsService,
     private readonly places: PlacesService,
     private readonly plans: PlansService,
+    private readonly slides: SlidesService,
     private readonly authorities: AuthoritiesService,
     private readonly documents: DocumentsService,
     private readonly channels: ChannelsService,
@@ -101,6 +102,11 @@ class SiteController {
   @Get('places')
   placesList() {
     return this.places.published();
+  }
+
+  @Get('slides')
+  slidesList() {
+    return this.slides.visible();
   }
 
   @Get('plans')

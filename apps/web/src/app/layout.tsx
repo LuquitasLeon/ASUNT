@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };
 
 /** Se ejecuta antes de pintar: respeta la preferencia guardada o la del sistema. */
-const MOTION_SCRIPT = `try{var m=localStorage.getItem('asunt-motion')}catch(e){}document.documentElement.dataset.motion=m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on')`;
+const MOTION_SCRIPT = `try{var m=localStorage.getItem('asunt-movimiento')}catch(e){}document.documentElement.dataset.motion=m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on')`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

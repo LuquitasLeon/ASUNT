@@ -1,12 +1,12 @@
 import { PublishStatus, Role, Section, Tone } from '@asunt/contracts';
 import type { INestApplicationContext } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { AuthoritiesService, ChannelsService, DocumentsService, PlansService, RedirectsService, SettingsService } from '../../modules/directory/directory.module.js';
+import { AuthoritiesService, ChannelsService, DocumentsService, PlansService, RedirectsService, SettingsService, SlidesService } from '../../modules/directory/directory.module.js';
 import { Page } from '../../modules/pages/page.entity.js';
 import { PagesService } from '../../modules/pages/pages.service.js';
 import { PlacesService, PractitionersService } from '../../modules/places/places.module.js';
 import { UsersService } from '../../modules/users/users.service.js';
-import { AUTHORITIES, CHANNELS, DOCUMENTS, PLACES, PLANS, PRACTITIONERS, SETTINGS } from './directory.seed.js';
+import { AUTHORITIES, CHANNELS, DOCUMENTS, PLACES, PLANS, PRACTITIONERS, SETTINGS, SLIDES } from './directory.seed.js';
 import { HOME, LEGACY_PATHS, type PageSeed, PAGES } from './pages.seed.js';
 
 /** Carga inicial. Cada parte corre solo si su tabla está vacía: nunca pisa lo que editó ASUNT. */
@@ -20,6 +20,7 @@ export class Seeder {
     await this.whenEmpty(ChannelsService, async (service) => { for (const item of CHANNELS) await service.create(item); });
     await this.whenEmpty(DocumentsService, async (service) => { for (const item of DOCUMENTS) await service.create(item); });
     await this.whenEmpty(PlansService, async (service) => { for (const item of PLANS) await service.create(item); });
+    await this.whenEmpty(SlidesService, async (service) => { for (const item of SLIDES) await service.create(item); });
     await this.whenEmpty(PlacesService, async (service) => {
       const ids = new Map<string, string>();
       for (const item of PLACES) ids.set(item.slug, (await service.create(item)).id);

@@ -56,6 +56,14 @@ Títulos con serifa y un color profundo por sección. Está pensado para persona
 - Cada sección define dos colores en `.sec-*`: `--c`, profundo y con texto blanco encima, y `--t`, suave, para fondos. Los componentes usan esas variables, así que un color se cambia en un solo lugar. El rojo queda reservado para emergencias.
 - Los ocho accesos del inicio están en `apps/web/src/components/home/quick-access.tsx`. Una prueba controla que entren en la primera pantalla y que el inicio no se alargue.
 - En el celular, `mobile-bar.tsx` deja fijos Inicio, Buscar, Emergencias y Menú.
+- La portada del inicio se edita en el panel, en **Portada**. Cada diapositiva tiene un tipo:
+  - **Foto:** con datos destacados.
+  - **Teléfono con la app:** muestra la credencial y los botones de la app.
+  - **Horarios de hoy en vivo:** muestra qué especialidades atienden y qué lugares están abiertos.
+  - **Última noticia:** toma sola la más reciente con foto.
+  - **Folletos de beneficios:** muestra los folletos de la página de beneficios.
+- Las fotos actuales de la portada son provisorias, de Unsplash. Los créditos están en `apps/web/public/portada/CREDITOS.md`.
+- La portada pasa sola cada 8 segundos, también con el mouse encima. Entre las dos flechas hay un botón de pausa y reanudar. También se detiene con «Pausar animaciones» del pie (se guarda en `asunt-movimiento`; el botón del medio puede reanudar solo la portada), mientras el foco del teclado está en un control o con la pestaña oculta. Si el sistema pide menos movimiento, sigue pasando pero sin animar la entrada.
 - `Rule` dibuja los filetes, `SplitTitle` el título de cada página, `Reveal` la entrada de listas y `HourChart` los cuadros horarios.
 - "Hoy atienden", en el inicio, se calcula con los horarios de especialistas cargados en el panel. No contempla feriados.
 

@@ -25,6 +25,11 @@ export function nextAgenda(people: { specialty: string; hours: WeeklyHours }[], 
   return null;
 }
 
+/** Especialidades de un día de la semana, ordenadas por hora de inicio. */
+export function agendaOn(people: { specialty: string; hours: WeeklyHours }[], day: IsoDay): AgendaEntry[] {
+  return entriesOn(people, day);
+}
+
 function entriesOn(people: { specialty: string; hours: WeeklyHours }[], day: IsoDay): AgendaEntry[] {
   const found = new Map<string, { ranges: TimeRange[]; professionals: number }>();
   for (const { specialty, hours } of people) {

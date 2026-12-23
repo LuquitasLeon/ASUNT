@@ -1,4 +1,4 @@
-import { ChannelType, OpeningHours, PlaceKind, PublishStatus, type WeeklyHours } from '@asunt/contracts';
+import { ChannelType, OpeningHours, PlaceKind, PublishStatus, SlideColor, SlideKind, type WeeklyHours } from '@asunt/contracts';
 
 const UPLOADS = 'http://asunt.org.ar/wp-content/uploads';
 const published = { status: PublishStatus.Published };
@@ -209,3 +209,47 @@ export const PLANS = [
     features: [['Consultas en centros propios', 'Incluidas, sin coseguro'], ['Internación', 'Incluida'], ['Alta complejidad', 'Incluida'], ['Medicamentos ambulatorios', 'Incluidos'], ['Odontología', 'A consultar'], ['Prevención', 'Rehabilitación, traslados, prótesis y órtesis']],
   },
 ].map((plan, order) => ({ ...published, ...plan, order, features: plan.features.map(([name, value]) => ({ name, value })) }));
+
+/** Portada inicial. Las fotos son provisorias, de Unsplash (ver apps/web/public/portada/CREDITOS.md). */
+export const SLIDES = [
+  {
+    title: 'Tu credencial, siempre en el celular', kind: SlideKind.App, color: SlideColor.Azul,
+    text: 'Mostrala en la consulta, pedí autorizaciones y seguí tus trámites desde la app de ASUNT.',
+    ctaLabel: 'Conocer la app', ctaHref: '/afiliados/app',
+    imageUrl: '/portada/celular.webp', imageAlt: 'Una mujer mayor mira su celular y sonríe.',
+    highlights: ['Credencial digital', 'Autorizaciones en línea'],
+  },
+  {
+    title: 'Médico por videollamada, las 24 horas', kind: SlideKind.Photo, color: SlideColor.Petroleo,
+    text: 'Consultá desde tu casa, sin turno y sin costo para afiliados.',
+    ctaLabel: 'Cómo usar Telemedicina', ctaHref: '/afiliados/telemedicina',
+    imageUrl: '/portada/videollamada.webp', imageAlt: 'Un médico atiende a una paciente por videollamada desde su consultorio.',
+    highlights: ['Las 24 horas', 'Sin costo', 'Sin límite de consultas'],
+  },
+  {
+    title: 'Tres centros médicos propios', kind: SlideKind.Live, color: SlideColor.Verde,
+    text: 'Consultas con cobertura del 100%. Mirá qué especialidades atienden hoy y en qué horario.',
+    ctaLabel: 'Ver médicos y horarios', ctaHref: '/prestaciones/centros-medicos',
+    imageUrl: '/portada/medico.webp', imageAlt: 'Una médica conversa con un paciente mayor en el consultorio.',
+    highlights: ['Cobertura del 100%'],
+  },
+  {
+    title: 'Novedades de ASUNT', kind: SlideKind.News, color: SlideColor.Terracota,
+    text: null, ctaLabel: 'Leer la noticia', ctaHref: '/noticias',
+    imageUrl: null, imageAlt: null, highlights: [],
+  },
+  {
+    title: 'Descuentos para afiliados', kind: SlideKind.Benefits, color: SlideColor.Borravino,
+    text: 'Comercios de Tucumán con descuentos presentando el DNI y la credencial digital.',
+    ctaLabel: 'Ver los beneficios', ctaHref: '/beneficios',
+    imageUrl: '/portada/compras.webp', imageAlt: 'Dos mujeres mayores hacen compras en un almacén.',
+    highlights: ['Con DNI y credencial digital'],
+  },
+  {
+    title: 'Sumate a la obra social universitaria', kind: SlideKind.Photo, color: SlideColor.Petroleo,
+    text: 'Conocé quiénes pueden afiliarse, los requisitos y los formularios.',
+    ctaLabel: 'Cómo afiliarme', ctaHref: '/afiliados/afiliaciones',
+    imageUrl: '/portada/estudiantes.webp', imageAlt: 'Un grupo de estudiantes universitarios se saca una foto en el aula.',
+    highlights: ['Requisitos y formularios', 'Estudiantes hasta los 25 años'],
+  },
+].map((slide, order) => ({ ...slide, order, ...published }));

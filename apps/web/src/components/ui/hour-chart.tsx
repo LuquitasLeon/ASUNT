@@ -1,7 +1,7 @@
 'use client';
 
 import { OpeningHours, type TimeRange } from '@asunt/contracts';
-import { useRef } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { cx } from '@/lib/format';
 import { useScene } from '../motion/use-gsap-scene';
 import { SmartLink } from './smart-link';
@@ -10,7 +10,7 @@ export interface HourRow {
   key: string;
   label: string;
   ranges: TimeRange[];
-  note?: string;
+  note?: ReactNode;
   href?: string;
 }
 
@@ -58,7 +58,7 @@ export function HourChart({ rows, now }: { rows: HourRow[]; now: Date | null }) 
           return (
             <li key={row.key} className="border-b border-[#b9d3dd]">
               {row.href ? <SmartLink href={row.href} className={cx(style, 'transition-colors duration-300 hover:bg-white')}>{body}</SmartLink> : <div className={style}>{body}</div>}
-              {row.note && <p className="pb-3 text-gris">{row.note}</p>}
+              {row.note && <div className="pb-3 text-gris">{row.note}</div>}
             </li>
           );
         })}

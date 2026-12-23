@@ -95,6 +95,19 @@ describe('noticias', () => {
     expect((await anonymous.get('/api/site/news')).body.total).toBe(0);
   });
 
+  it('muestra en la portada solo las diapositivas publicadas, en orden', async () => {
+    const initial = (await anonymous.get('/api/site/slides').expect(200)).body as { title: string; order: number }[];
+    expect(initial.length).toBeGreaterThanOrEqual(4);
+    expect(initial.map((s) => s.order)).toEqual([...initial.map((s) => s.order)].sort((a, b) => a - b));
+    const base = { kind: 'photo', color: 'verde', ctaLabel: 'Ver', ctaHref: '/afiliados', highlights: ['Uno'], order: -1 };
+    await editor.post('/api/admin/slides').set(...CSRF).send({ ...base, title: 'Diapositiva en borrador', status: PublishStatus.Draft }).expect(201);
+    await editor.post('/api/admin/slides').set(...CSRF).send({ ...base, title: 'Diapositiva publicada', status: PublishStatus.Published }).expect(201);
+    await editor.post('/api/admin/slides').set(...CSRF).send({ ...base, title: 'Sin enlace', ctaHref: 'javascript:alert(1)', status: PublishStatus.Published }).expect(400);
+    const titles = ((await anonymous.get('/api/site/slides').expect(200)).body as { title: string }[]).map((s) => s.title);
+    expect(titles[0]).toBe('Diapositiva publicada');
+    expect(titles).not.toContain('Diapositiva en borrador');
+  });
+
   it('no repite direcciones', async () => {
     const send = () => editor.post('/api/admin/news').set(...CSRF).send({ title: 'Repetida', html: '<p>.</p>', publishedAt: '2025-03-01T12:00:00Z', status: PublishStatus.Published }).expect(201);
     expect([(await send()).body.slug, (await send()).body.slug]).toEqual(['repetida', 'repetida-2']);

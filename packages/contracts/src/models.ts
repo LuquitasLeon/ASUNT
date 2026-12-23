@@ -1,5 +1,5 @@
 import type { Block } from './blocks.js';
-import type { ChannelType, PlaceKind, PublishStatus, Role, Section, Tone } from './enums.js';
+import type { ChannelType, PlaceKind, PublishStatus, Role, Section, SlideColor, SlideKind, Tone } from './enums.js';
 import type { WeeklyHours } from './opening-hours.js';
 
 export interface Paginated<T> {
@@ -76,6 +76,19 @@ export interface PlaceModel extends Publishable {
   scheduleSources: { label: string; url: string }[];
   order: number;
   practitioners: PractitionerModel[];
+}
+
+export interface SlideModel extends Publishable {
+  kind: SlideKind;
+  color: SlideColor;
+  text: string | null;
+  ctaLabel: string;
+  ctaHref: string;
+  imageUrl: string | null;
+  imageAlt: string | null;
+  /** Frases cortas que aparecen en las tarjetas flotantes. */
+  highlights: string[];
+  order: number;
 }
 
 export interface PlanModel extends Publishable {

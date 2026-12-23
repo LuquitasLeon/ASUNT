@@ -19,7 +19,9 @@ describe('OpeningHours', () => {
   });
 
   it('informa cuándo abre', () => {
-    expect(hours.statusAt(at(21, '10:00'))).toEqual({ open: true, label: 'Abierto hasta las 14:30' });
+    expect(hours.statusAt(at(21, '10:00'))).toEqual({ open: true, state: 'open', label: 'Abierto hasta las 14:30' });
+    expect(hours.statusAt(at(21, '13:45'))).toEqual({ open: true, state: 'soon', label: 'Cierra pronto, a las 14:30' });
+    expect(hours.statusAt(at(21, '20:00')).state).toBe('closed');
     expect(hours.statusAt(at(21, '06:00')).label).toBe('Abre hoy a las 07:30');
     expect(hours.statusAt(at(21, '20:00')).label).toBe('Abre mañana a las 07:30');
     expect(hours.statusAt(at(25, '20:00')).label).toBe('Abre el lunes a las 07:30');

@@ -5,7 +5,7 @@ import { ChangeNotifier } from '../../core/change-notifier.js';
 import { createCrudController } from '../../core/crud.controller.js';
 import { CrudService } from '../../core/crud.service.js';
 import { PublishableService } from '../../core/publishable.service.js';
-import { Authority, Channel, Document, Plan, Redirect, Setting } from './directory.entities.js';
+import { Authority, Channel, Document, Plan, Redirect, Setting, Slide } from './directory.entities.js';
 
 /** Recursos simples: solo declaran su entidad, su búsqueda y su orden. */
 
@@ -14,6 +14,16 @@ export class PlansService extends PublishableService<Plan> {
   constructor(@InjectRepository(Plan) orm: Repository<Plan>, notifier: ChangeNotifier) {
     super('plans', orm, { searchable: ['title'], order: { order: 'ASC' } }, notifier);
   }
+}
+
+@Injectable()
+export class SlidesService extends PublishableService<Slide> {
+  constructor(@InjectRepository(Slide) orm: Repository<Slide>, notifier: ChangeNotifier) {
+    super('slides', orm, { searchable: ['title', 'text'], order: { order: 'ASC' } }, notifier);
+  }
+
+  /** Lo que muestra la portada: solo lo publicado, en el orden elegido. */
+  visible = async () => (await this.findPublished()).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'es'));
 }
 
 @Injectable()
@@ -67,16 +77,17 @@ export class RedirectsService extends CrudService<Redirect> {
 }
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Plan, Authority, Document, Channel, Setting, Redirect])],
-  providers: [PlansService, AuthoritiesService, DocumentsService, ChannelsService, SettingsService, RedirectsService],
+  imports: [TypeOrmModule.forFeature([Plan, Slide, Authority, Document, Channel, Setting, Redirect])],
+  providers: [PlansService, SlidesService, AuthoritiesService, DocumentsService, ChannelsService, SettingsService, RedirectsService],
   controllers: [
     createCrudController('plans', PlansService),
+    createCrudController('slides', SlidesService),
     createCrudController('authorities', AuthoritiesService),
     createCrudController('documents', DocumentsService),
     createCrudController('channels', ChannelsService),
     createCrudController('settings', SettingsService),
     createCrudController('redirects', RedirectsService),
   ],
-  exports: [PlansService, AuthoritiesService, DocumentsService, ChannelsService, SettingsService, RedirectsService],
+  exports: [PlansService, SlidesService, AuthoritiesService, DocumentsService, ChannelsService, SettingsService, RedirectsService],
 })
 export class DirectoryModule {}

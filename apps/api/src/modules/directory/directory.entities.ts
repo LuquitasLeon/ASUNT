@@ -1,4 +1,4 @@
-import { ChannelType } from '@asunt/contracts';
+import { ChannelType, SlideColor, SlideKind } from '@asunt/contracts';
 import { Column, Entity, Unique } from 'typeorm';
 import { BaseEntity, PublishableEntity } from '../../core/base.entity.js';
 
@@ -16,6 +16,38 @@ export class Plan extends PublishableEntity {
 
   @Column({ type: 'jsonb', default: [] })
   features: { name: string; value: string }[];
+
+  @Column({ type: 'int', default: 0 })
+  order: number;
+}
+
+/** Diapositiva de la portada del inicio. */
+@Entity('slides')
+@Unique(['slug'])
+export class Slide extends PublishableEntity {
+  @Column({ type: 'varchar', default: SlideKind.Photo })
+  kind: SlideKind;
+
+  @Column({ type: 'varchar', default: SlideColor.Azul })
+  color: SlideColor;
+
+  @Column({ type: 'text', nullable: true })
+  text: string | null;
+
+  @Column()
+  ctaLabel: string;
+
+  @Column()
+  ctaHref: string;
+
+  @Column({ type: 'varchar', nullable: true })
+  imageUrl: string | null;
+
+  @Column({ type: 'varchar', nullable: true })
+  imageAlt: string | null;
+
+  @Column({ type: 'jsonb', default: [] })
+  highlights: string[];
 
   @Column({ type: 'int', default: 0 })
   order: number;

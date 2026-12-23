@@ -6,7 +6,7 @@ const api = process.env.API_URL ?? 'http://127.0.0.1:4000';
 const config: NextConfig = {
   turbopack: { root: path.join(import.meta.dirname, '../..') },
   poweredByHeader: false,
-  images: { formats: ['image/avif', 'image/webp'], localPatterns: [{ pathname: '/media/**' }], minimumCacheTTL: 60 * 60 * 24 * 30 },
+  images: { formats: ['image/avif', 'image/webp'], localPatterns: [{ pathname: '/media/**' }, { pathname: '/portada/**' }], minimumCacheTTL: 60 * 60 * 24 * 30 },
   // El navegador ve un solo dominio: la API nunca queda expuesta por separado.
   rewrites: async () => [
     { source: '/api/:path*', destination: `${api}/api/:path*` },

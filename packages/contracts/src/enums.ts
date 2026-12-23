@@ -33,6 +33,29 @@ export enum PlaceKind {
   Office = 'office',
 }
 
+/** Cómo se arma cada diapositiva de la portada del inicio. */
+export enum SlideKind {
+  /** Foto en el arco y datos destacados. */
+  Photo = 'photo',
+  /** Teléfono con la credencial y los botones de la app. */
+  App = 'app',
+  /** Datos en vivo: especialidades de hoy y lugares abiertos. */
+  Live = 'live',
+  /** Toma sola la última noticia publicada. */
+  News = 'news',
+  /** Folletos de la página de beneficios en abanico. */
+  Benefits = 'benefits',
+}
+
+/** Colores profundos disponibles para una diapositiva. */
+export enum SlideColor {
+  Azul = 'azul',
+  Petroleo = 'petroleo',
+  Verde = 'verde',
+  Borravino = 'borravino',
+  Terracota = 'terracota',
+}
+
 export enum ChannelType {
   WhatsApp = 'whatsapp',
   Phone = 'phone',

@@ -15,6 +15,8 @@ const MotionContext = createContext<MotionState>({ enabled: false, toggle: () =>
 export const useMotion = () => useContext(MotionContext);
 
 const EVENT = 'asunt-motion-change';
+/** Dónde se guarda la elección. Cambió de nombre cuando la pausa empezó a detener también la portada. */
+export const MOTION_KEY = 'asunt-movimiento';
 const subscribe = (notify: () => void) => {
   window.addEventListener(EVENT, notify);
   return () => window.removeEventListener(EVENT, notify);
@@ -28,7 +30,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   const toggle = useCallback(() => {
     const next = read() ? 'off' : 'on';
     document.documentElement.dataset.motion = next;
-    try { localStorage.setItem('asunt-motion', next); } catch { /* sin almacenamiento: dura esta visita */ }
+    try { localStorage.setItem(MOTION_KEY, next); } catch { /* sin almacenamiento: dura esta visita */ }
     window.dispatchEvent(new Event(EVENT));
   }, []);
 
